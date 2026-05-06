@@ -1,0 +1,13 @@
+/target
+/dist
+
+# secrets/runtime config
+agent_config.json
+.env
+.env.*
+
+# local/editor
+.idea/
+*.log
+
+.codex

@@ -1,0 +1,25 @@
+[Unit]
+Description=Agent Linux Remote Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/opt/agent-linux
+ExecStart=/opt/agent-linux/agent-linux --config /opt/agent-linux/agent_config.json
+Restart=always
+RestartSec=5
+# Keep retries active when network is temporarily unavailable.
+StartLimitIntervalSec=0
+
+# Hardening (safe defaults)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/agent-linux
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Agent Linux Remote Service (User Session)
+After=graphical-session.target network-online.target
+Wants=graphical-session.target network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/agent-linux
+ExecStart=%h/.local/share/agent-linux/agent-linux --config %h/.local/share/agent-linux/agent_config.json
+Restart=always
+RestartSec=5
+
+# Pass desktop session environment so lock/power commands work correctly.
+PassEnvironment=DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_SESSION_ID XDG_RUNTIME_DIR XDG_SESSION_TYPE WAYLAND_DISPLAY
+
+# User-session service keeps access to DISPLAY, DBus, PipeWire portal, etc.
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
